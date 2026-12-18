@@ -1,16 +1,33 @@
 # Coup de Peinture
 
-Jeu 3D fait avec Unity **6000.5.10f1** (projet final, BUT3 MMI, IUT de Limoges).
+Projet final du cours de jeu 3D (BUT3 MMI, IUT de Limoges), fait avec Unity **6000.5.10f1**.
 
-Ouvrir le projet dans Unity Hub, puis la scène `Assets/Scenes/Jeu.unity` et lancer Play.
+Pour lancer le jeu : ouvrir le dossier dans Unity Hub, ouvrir la scène `Assets/Scenes/Jeu.unity`, puis cliquer sur Play.
 
-Tu es un petit cube rose avec un rouleau, sur une île qui flotte dans le ciel. Trois bots (bleu, vert, orange) veulent la même île.
+## L'idée
 
-**La règle** : quand tu sors de ta zone, tu laisses une trace claire. Reviens dans ta zone : la trace et tout ce qu'elle entoure deviennent à toi.
-Marche sur la trace d'un bot, rentre-lui dedans pendant qu'il peint ou enferme-le dans ta boucle : il est éliminé, il perd toute sa zone et revient un peu plus tard.
-Mais si un bot marche sur TA trace, tu perds une vie (3 vies) et tu reviens chez toi. Tu peux aussi écraser un bot en lui sautant sur la tête.
-Les plateaux et les pyramides ont des cases dessus : il faut sauter. Les gouttes grises effacent la peinture, les pots jaunes donnent un turbo.
+C'est un jeu de territoire, un peu comme les jeux « .io » où on agrandit sa zone en faisant des boucles, mais en 3D et avec des sauts. On joue un petit cube rose avec un rouleau de peinture, sur une île qui flotte. Trois bots (bleu, vert, orange) essaient de peindre la même île.
 
-**Les touches** : Entrée ou Espace pour commencer, ZQSD ou les flèches pour se déplacer, Espace pour sauter, R pour recommencer à la fin.
+Quand on sort de sa zone, on laisse une trace. Quand on revient chez soi, la trace et tout ce qu'elle entoure deviennent à nous. Si un bot marche sur notre trace, on perd une vie. À l'inverse, on élimine un bot en coupant sa trace, en lui fonçant dessus pendant qu'il peint ou en lui sautant sur la tête.
 
-**Finir** : 50 % de l'île = Gagné. À la fin du chrono (2 min 30), tu gagnes si tu as la plus grande zone. Plus de vies = Perdu.
+On gagne en prenant 50 % de l'île, ou en ayant la plus grande zone à la fin du chrono (2 min 30). On perd quand on n'a plus de vies, ou si un bot a plus de terrain à la fin.
+
+Les touches : Entrée ou Espace pour commencer, ZQSD ou les flèches pour bouger, Espace pour sauter, R pour rejouer.
+
+## Ce qui marche
+
+- Le déplacement au clavier et le saut, avec un Rigidbody.
+- La peinture des cases, la trace, et le remplissage de la zone quand on ferme une boucle.
+- Les trois bots. Ils font leurs propres boucles, viennent couper ma trace quand elle est proche et rentrent chez eux quand je m'approche de la leur. Un bot éliminé explose, et un autre revient quelques secondes plus tard.
+- Les collisions et les triggers. Tomber dans le vide fait perdre une vie, sauter sur un bot l'écrase, les pots jaunes donnent un turbo et les gouttes grises effacent la peinture.
+- Les objets créés pendant la partie avec `Instantiate` : les cases de la grille, les bots, les gouttes, les bonus et les effets.
+- L'interface : un écran de départ avec la règle, le chrono, les vies, le pourcentage, le classement en direct, et un écran de fin avec quelques stats.
+- Les sons : saut, vie perdue, élimination, turbo, boucle fermée, victoire et défaite, avec une musique de fond.
+
+## Ce qui a été difficile ou n'est pas parfait
+
+- Après un saut, le perso pouvait passer au-dessus de certaines cases et laisser une trace avec des trous. J'ai dû remplir les cases sautées entre deux positions.
+- Les bots se coinçaient parfois contre un plateau ou un bord. Maintenant, ils sautent devant un obstacle et passent au point suivant s'ils bloquent trop longtemps. Ça marche la plupart du temps, mais ils peuvent encore hésiter un peu.
+- L'IA des bots reste simple : ils tracent des rectangles et n'anticipent pas. Un joueur attentif comprend vite comment les piéger.
+- Il n'y a qu'une seule île, et pas de menu d'options (volume, difficulté).
+- J'avais ouvert le projet avec une version plus récente d'Unity, et j'ai dû le remettre en 6000.5.10f1 pour qu'il s'ouvre en salle.
