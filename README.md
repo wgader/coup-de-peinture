@@ -1,32 +1,16 @@
-# Arène de survie
+# Coup de Peinture
 
-Cours de jeu 3D, BUT3 MMI, IUT de Limoges. Unity **6000.5.10f1**.
+Jeu 3D fait avec Unity **6000.5.10f1** (projet final, BUT3 MMI, IUT de Limoges).
 
-Les diaporamas sont à côté du projet, dans le dossier `slides`.
+Ouvrir le projet dans Unity Hub, puis la scène `Assets/Scenes/Jeu.unity` et lancer Play.
 
-## Quelle branche ouvrir
+Tu es un petit cube rose avec un rouleau, sur une île qui flotte dans le ciel. Trois bots (bleu, vert, orange) veulent la même île.
 
-| Moment | Commande |
-| --- | --- |
-| Séance 1 | `git checkout seance-01` |
-| Séance 2 | `git checkout seance-02` |
-| Séance 3 | `git checkout seance-03` |
-| Séance 4 | `git checkout seance-04` |
-| Séance 5 | `git checkout seance-05` |
-| Séance 6 | `git checkout seance-06` |
-| Séance 7 | `git checkout seance-07` |
-| Séance 8 | `git checkout seance-08` |
-| Séance 9, sujet | `git checkout seance-09` |
-| Projet des étudiants | `git checkout depart-projet` |
+**La règle** : quand tu sors de ta zone, tu laisses une trace claire. Reviens dans ta zone : la trace et tout ce qu'elle entoure deviennent à toi.
+Marche sur la trace d'un bot, rentre-lui dedans pendant qu'il peint ou enferme-le dans ta boucle : il est éliminé, il perd toute sa zone et revient un peu plus tard.
+Mais si un bot marche sur TA trace, tu perds une vie (3 vies) et tu reviens chez toi. Tu peux aussi écraser un bot en lui sautant sur la tête.
+Les plateaux et les pyramides ont des cases dessus : il faut sauter. Les gouttes grises effacent la peinture, les pots jaunes donnent un turbo.
 
-`main` est la démo terminée, la même que `seance-09`.
+**Les touches** : Entrée ou Espace pour commencer, ZQSD ou les flèches pour se déplacer, Espace pour sauter, R pour recommencer à la fin.
 
-Après un `checkout`, revenir dans Unity. Si l’éditeur demande de recharger, accepter.
-
-## Touches
-
-Flèches ou ZQSD pour se déplacer. Espace pour sauter. R pour recommencer quand la partie est finie.
-
-## Rendu du projet
-
-Le sujet est dans `SUJET.md`. On rend le dossier sans `Library`, `Temp`, `Logs` ni `obj`.
+**Finir** : 50 % de l'île = Gagné. À la fin du chrono (2 min 30), tu gagnes si tu as la plus grande zone. Plus de vies = Perdu.
